@@ -81,8 +81,12 @@ class Lagoon {
         a.trail.unshift({x:a.x,y:a.y});
         if(a.trail.length>10)a.trail.pop();
       }
-      a.angle+=turn*.19;
-      this.move(a,speed);
+      // Smooth acceleration and yaw so a single neural output cannot reverse momentum.
+      a.yaw=(a.yaw||0)*.65+turn*.19*.35
+      a.speed=(a.speed??1.9)*.76+speed*.24
+      a.angle+=a.yaw
+      a.beat=((a.beat||0)+.18+.11*a.speed)%(2*Math.PI)
+      this.move(a,a.speed);
     }
     if(++this.step>=this.duration)this.evolve();
   }

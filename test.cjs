@@ -26,3 +26,12 @@ const row=tide.history[0]
 assert.equal(row.families,32)
 assert.equal(row.mean,(5*row.meals-8*row.hits)/32)
 console.log('Passed tide physics, food charge limits, recharge and fitness accounting')
+const swim=new Lagoon()
+for(let t=0;t<60;t++){
+ const prior=swim.school.map(a=>a.speed??1.9)
+ swim.tick()
+ swim.school.forEach((a,i)=>{
+  assert(Math.abs(a.speed-prior[i])<=.673)
+  assert(Math.abs(a.yaw)<=.19)
+ })
+}
