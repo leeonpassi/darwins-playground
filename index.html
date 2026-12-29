@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Darwin’s Playground</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1280px;padding:3vw;background:#07171d;color:#eafbf6;font:15px system-ui;--line:#294249;--mint:#81f5cb}
+header,nav,label,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font:normal clamp(34px,4vw,60px) Georgia;letter-spacing:-.04em;margin:9px 0}i,output{color:var(--mint)}
+small,h2{font:600 11px monospace;text-transform:uppercase;letter-spacing:.16em;color:var(--mint)}
+button,select{font:inherit;color:inherit;background:#112c33;border:1px solid var(--line);padding:9px 15px;border-radius:24px;cursor:pointer}
+button:hover,select:hover{border-color:var(--mint)}#toggle{background:var(--mint);color:#082429;min-width:100px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:18px;margin:24px 0}
+section,aside{border-radius:20px;overflow:hidden;background:#0d222a;border:1px solid var(--line)}
+section{display:flex;flex-direction:column}.bar,footer,article{padding:18px 22px}
+.bar{border-bottom:1px solid var(--line)}b{font:24px monospace}span{color:#a5bcc0;font-size:13px}canvas{display:block;width:100%}
+#pool{cursor:crosshair;background:radial-gradient(ellipse at 32% 34%,#10484d,#052330 60%,#061722);margin:auto}
+article+article,footer{border-top:1px solid var(--line)}
+label{margin:14px 0 5px}input{accent-color:var(--mint);width:100%;margin:0}h2{margin:0 0 12px}
+p{font-size:14px;color:#acc3c7;line-height:1.6;margin:10px 0}#brain{margin:9px 0}#chart{margin-top:10px}
+@media(max-width:840px){main{grid-template-columns:1fr}header{display:block}.bar,footer{padding:13px}nav{margin-top:13px}b{font-size:18px}}
+</style>
+<header><div><small>Evolution lab &nbsp; / &nbsp; 01</small><h1>Darwin’s <i>Playground</i></h1></div>
+<nav><button id="reset">Reset</button><select id="speed" aria-label="Simulation speed"><option value="1">1×</option><option value="3">3×</option><option value="10">10×</option></select><button id="toggle">Ⅱ Pause</button></nav></header>
+<main><section>
+<div class="bar"><div><span>Generation</span> <b id="gen"></b></div><div><span>Remaining</span> <b id="time"></b></div><div><span>Top score</span> <b id="best"></b></div></div>
+<canvas id="pool" width="1640" height="1200" aria-label="Lagoon of swimming organisms"></canvas>
+<footer><span><i>●</i> Food &nbsp; <strong style="color:coral">◆</strong> Predator</span><span>Tap a swimmer to inspect</span></footer>
+</section><aside><article><h2>Habitat</h2>
+<label for="density">Food particles <output id="foods"></output></label><input type="range" min="10" max="160" value="70" id="density">
+<label for="danger">Predators <output id="count"></output></label><input type="range" min="0" max="8" value="2" id="danger">
+<label for="mutation">Mutation rate <output id="rate"></output></label><input type="range" min="0" max="60" value="12" id="mutation">
+</article><article><h2>Neural activity</h2>
+<select id="focus" aria-label="Swimmer"></select>
+<canvas id="brain" width="520" height="216"></canvas>
+<span id="stats"></span></article>
+<article><h2>Fitness by generation</h2><span id="history"></span><canvas id="chart" width="520" height="160"></canvas>
+<p>Each meal earns 5 points. Predator contact costs 8. After 16 simulated seconds, the best eight swimmers breed a new generation.</p></article></aside></main>
+<script src="engine.js"></script><script src="app.js"></script></html>
