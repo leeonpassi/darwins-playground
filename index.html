@@ -15,14 +15,23 @@ article+article,footer{border-top:1px solid var(--line)}
 label{margin:14px 0 5px}input{accent-color:var(--mint);width:100%;margin:0}h2{margin:0 0 12px}
 p{font-size:14px;color:#acc3c7;line-height:1.6;margin:10px 0}#brain{margin:9px 0}#chart{margin-top:10px}
 @media(max-width:840px){main{grid-template-columns:1fr}header{display:block}.bar,footer{padding:13px}nav{margin-top:13px}b{font-size:18px}}
+#pool.tide{background:radial-gradient(ellipse at 35% 34%,#274567,#142143 60%,#0f1929)}
+#pool.abyss{background:radial-gradient(ellipse at 45% 32%,#5d284b,#291933 55%,#130f1c)}
+#feed[aria-pressed=true]{background:#d4ff95;color:#102d31}
+#challenge{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:14px 20px;background:#102a33;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#goal{flex:1;min-width:180px;color:#def6e8;font-size:15px}
+#save{font-size:13px}button,select{min-height:44px}
+@media(max-width:520px){#challenge{gap:6px;padding:10px}#goal{font-size:13px}main{margin:12px 0}.bar{gap:6px}.bar span{display:block}input{height:28px}}
 </style>
 <header><div><small>Evolution lab &nbsp; / &nbsp; 01</small><h1>Darwin’s <i>Playground</i></h1></div>
 <nav><button id="reset">Reset</button><select id="speed" aria-label="Simulation speed"><option value="1">1×</option><option value="3">3×</option><option value="10">10×</option></select><button id="toggle">Ⅱ Pause</button></nav></header>
+<div id="challenge"><select id="scenario" aria-label="Habitat challenge"><option value="reef">01 · Sunlit reef</option><option value="tide">02 · Riptide</option><option value="abyss">03 · The abyss</option></select>
+<span id="goal"></span><button id="feed" aria-pressed="false">Place food · 3</button></div>
 <main><section>
 <div class="bar"><div><span>Generation</span> <b id="gen"></b></div><div><span>Remaining</span> <b id="time"></b></div><div><span>Top score</span> <b id="best"></b></div></div>
-<canvas id="pool" width="1640" height="1200" aria-label="Lagoon of swimming organisms"></canvas>
+<canvas id="pool" tabindex="0" width="1640" height="1200" aria-label="Lagoon of swimming organisms"></canvas>
 <footer><span><i>●</i> Food &nbsp; <strong style="color:coral">◆</strong> Predator</span><span>Tap a swimmer to inspect</span></footer>
-</section><aside><article><h2>Habitat</h2>
+</section><aside><article><h2>Habitat</h2><span id="diversity"></span>
 <label for="density">Food particles <output id="foods"></output></label><input type="range" min="10" max="160" value="70" id="density">
 <label for="danger">Predators <output id="count"></output></label><input type="range" min="0" max="8" value="2" id="danger">
 <label for="mutation">Mutation rate <output id="rate"></output></label><input type="range" min="0" max="60" value="12" id="mutation">
@@ -31,5 +40,5 @@ p{font-size:14px;color:#acc3c7;line-height:1.6;margin:10px 0}#brain{margin:9px 0
 <canvas id="brain" width="520" height="216"></canvas>
 <span id="stats"></span></article>
 <article><h2>Fitness by generation</h2><span id="history"></span><canvas id="chart" width="520" height="160"></canvas>
-<p>Each meal earns 5 points. Predator contact costs 8. After 16 simulated seconds, the best eight swimmers breed a new generation.</p></article></aside></main>
+<p>Each meal earns 5 points. Predator contact costs 8. After 16 simulated seconds, the best eight swimmers breed a new generation.</p><p>Choose a habitat to restart with a new challenge. Place food moves ten existing meals together. Tap the lagoon or press Enter there to feed the centre.</p><button id="save">Download fitness CSV ↓</button></article></aside></main>
 <script src="engine.js"></script><script src="app.js"></script></html>

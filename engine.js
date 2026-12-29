@@ -1,6 +1,8 @@
 'use strict';
 class Lagoon {
-  constructor(seed=42) {
+  constructor(seed=42,scenario='reef') {
+    this.scenario=scenario;
+    this.charges=3;
     this.seed=seed;
     this.width=820; this.height=600;
     this.mutation=.12; this.density=70; this.danger=2;
@@ -29,8 +31,20 @@ class Lagoon {
     while(this.hunters.length<this.danger)this.hunters.push({...this.point(),angle:this.random()*6});
     this.hunters.length=this.danger;
   }
+  feed(x,y) {
+    if(!this.charges || !Number.isFinite(x+y))return false;
+    this.charges--;
+    for(const f of this.food.slice(0,10)){
+      f.x=(x+this.width+this.random()*80-40)%this.width;
+      f.y=(y+this.height+this.random()*80-40)%this.height;
+    }
+    return true;
+  }
+  get current(){
+    return this.scenario==='tide'?1.65*Math.sin(this.step*Math.PI/120):0;
+  }
   move(a,speed) {
-    a.x=(a.x+Math.cos(a.angle)*speed+this.width)%this.width;
+    a.x=(a.x+Math.cos(a.angle)*speed+this.current+this.width)%this.width;
     a.y=(a.y+Math.sin(a.angle)*speed+this.height)%this.height;
   }
   nearest(a,items) {
@@ -74,7 +88,10 @@ class Lagoon {
   }
   evolve() {
     const ranked=[...this.school].sort((a,b)=>b.score-a.score);
+    this.charges=3;
     this.history.push({generation:this.generation,best:ranked[0].score,
+      families:new Set(ranked.map(a=>a.family)).size,
+      meals:ranked.reduce((n,a)=>n+a.food,0),hits:ranked.reduce((n,a)=>n+a.hits,0),
       mean:ranked.reduce((n,a)=>n+a.score,0)/ranked.length});
     if(this.history.length>100)this.history.shift();
     this.generation++;
