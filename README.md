@@ -1,5 +1,24 @@
 # Darwin’s Playground
 
+## In plain words
+
+Watch 32 simple swimmers learn to find food and avoid predators. Each has a tiny neural network. The best ones breed, so behaviour can improve over generations.
+
+## Start here
+
+Open `index.html` in a browser. Press the 10x speed control and watch five generations. Run the tests with `node test.cjs`.
+
+## What is in this folder
+
+| File | What it does |
+|---|---|
+| `index.html` | The page you open |
+| `engine.js` | The simulation: swimmers, food, predators, breeding |
+| `app.js` | Draws the pond and handles the controls |
+| `test.cjs` | Tests for the simulation |
+
+## Details
+
 Open index.html offline or publish this directory unchanged to GitHub Pages. No dependencies, tracking, API keys or build. Run `node test.cjs` for deterministic simulation checks.
 
 Try 10× speed for five generations, then add predators. Click a swimmer to inspect it for the rest of that generation. Reset restarts seed 42 using the current slider settings. Habitat changes take effect immediately, mutation applies at breeding. The graph tracks the last 100 generations (mint best, violet mean).
